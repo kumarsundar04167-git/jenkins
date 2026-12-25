@@ -7,7 +7,7 @@ pipeline {
                 script{
                     sh """
                       echo "Building the application"
-                      // Add build commands here
+                      
                     """
                 }
             }
@@ -17,7 +17,7 @@ pipeline {
                 script{
                     sh """
                       echo "Running tests"
-                      // Add test commands here
+                      
                     """
                 }
             }
@@ -27,7 +27,7 @@ pipeline {
                 script{
                     sh """
                       echo "Deploying application"
-                      // Add deployment commands here
+                      
                     """
                 }
             }
