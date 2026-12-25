@@ -1,6 +1,11 @@
+// pre build section
 pipeline {
-    agent any
-    
+    agent {
+        node {
+            label 'ROBOSHOP'
+        }
+    }
+    //  build section
     stages {
         stage('Build') {
             steps {
@@ -31,6 +36,19 @@ pipeline {
                     """
                 }
             }
+        }
+
+    }
+    // post build section, here configuration of slack or email takes place
+    post {
+        always {
+            echo "Pipeline execution completed"
+        }
+        success {
+            echo "Pipeline execution success"
+        }
+        failure {
+            echo "Pipeline execution  failed"
         }
     }
 }
